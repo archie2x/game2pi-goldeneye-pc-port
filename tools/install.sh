@@ -32,3 +32,23 @@ rsync -s -lt --chmod=ug+rw,o+r build/stage/LICENSE build/stage/NOTICE build/stag
     "$title/TODO.md" "$host:$dest/"
 rsync -s -lt --chmod=ug+rw,o+r "$title/launch.sh" "$host:$dest/GoldenEye 007.game"
 ssh "$host" "cd '$dest' && sha256sum ge007.aarch64 | cut -c1-8 && tail -1 SOURCE.txt"
+
+# Pegasus (the game2pi account's Flatpak): the entry, the manual's entry, and
+# the art, copied from ES-DE's scrape under ES-DE's names. Pegasus keeps its
+# copy, so this still works once ES-DE is gone.
+meta=/home/game2pi/.var/app/org.pegasus_frontend.Pegasus/config/pegasus-frontend/metafiles
+esde="/home/${ADMIN_USER:-$USER}/ES-DE/downloaded_media/n64"
+stem="GoldenEye 007"
+ssh "$host" "sudo -u game2pi tee '$meta/GoldenEye 007.metadata.pegasus.txt' >/dev/null" <"$title/pegasus.txt"
+ssh "$host" "sudo -u game2pi tee '$meta/GoldenEye 007 manual.metadata.pegasus.txt' >/dev/null" <"$title/pegasus-manual.txt"
+ssh "$host" "set -e; m='$meta/media/GoldenEye 007'; sudo install -d -o game2pi -g game2pi \"\$m\"
+    for pair in covers:boxFront backcovers:boxBack marquees:logo screenshots:screenshot \
+                titlescreens:titlescreen fanart:background physicalmedia:disc videos:video manuals:manual; do
+        for f in '$esde'/\${pair%%:*}/'$stem'.*; do
+            if [ -f \"\$f\" ]; then
+                sudo install -o game2pi -g game2pi -m 644 \"\$f\" \"\$m/\${pair#*:}.\${f##*.}\"
+            fi
+        done
+    done
+    sudo ls \"\$m\""
+echo "Pegasus: restart it to pick up changes"

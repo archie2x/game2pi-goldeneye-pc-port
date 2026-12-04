@@ -35,6 +35,11 @@ reads the US ROM at run time. Nothing is emulated.
   TODO.md to `/srv/GAMES/GoldenEye 007.game` on PI_HOST. On the first install
   it copies the ROM from /srv/ROMs/orig/n64 into original/. The previous
   executable is kept as ge007.aarch64.previous. Saves are untouched.
+- `make install` also writes the Pegasus entry (titles/goldeneye-007/pegasus.txt
+  and pegasus-manual.txt) into the game2pi account's Pegasus metafiles, and
+  copies the art and manual from the ES-DE scrape (ADMIN_USER's
+  ~/ES-DE/downloaded_media/n64) to media/GoldenEye 007/ there. Restart Pegasus
+  to see changes.
 - The launcher runs the game from $SAVES: the port keeps ge007.ini, ge007.eep
   and ge007.shaders in ./data, which links to the ROM and converted data.
 - build/old-gamepi/ has gamepi's earlier clones, patches, scripts and build

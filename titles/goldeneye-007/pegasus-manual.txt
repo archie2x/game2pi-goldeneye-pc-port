@@ -1,0 +1,9 @@
+# GoldenEye 007's manual for the game2pi theme's Manual button: a game of the
+# MANUALS collection (set up in manuals.metadata.pegasus.txt), matched to the
+# game by x-for. Kept in its own file so it is not also added to GAMES.
+
+collection: MANUALS
+
+game: GoldenEye 007 (manual)
+file: media/GoldenEye 007/manual.pdf
+x-for: GoldenEye 007

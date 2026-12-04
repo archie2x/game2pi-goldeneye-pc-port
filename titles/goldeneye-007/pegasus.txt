@@ -1,0 +1,27 @@
+# GoldenEye 007 in Pegasus. make install copies this to game2pi's Pegasus
+# metafiles as "GoldenEye 007.metadata.pegasus.txt", and the art (from the ES-DE
+# scrape) to media/GoldenEye 007/ beside it. Restart Pegasus to see changes.
+# The collection line puts the game in GAMES (its launch line is set in
+# game2pi.metadata.pegasus.txt). Lists are one item per line.
+
+collection: GAMES
+
+game: GoldenEye 007
+file: /srv/GAMES/GoldenEye 007.game/GoldenEye 007.game
+developer: Rareware
+publisher: Nintendo
+genre: Shooter / FPV
+players: 1-4
+release: 1997-08-25
+rating: 100%
+description: In this 3D action game, you control James Bond from a first-person perspective, using a variety of weapons (from knuckles to grenade launcher) to eliminate your foes. However, many parts require you to be careful, to stay unnoticed or to snipe guards from distance, since they will react to your presence and alarm their comrades. The game is divided into missions, and in some of them you'll have to perform other tasks besides killing your enemies: disarm bombs, take pictures of important evidence, or avoid killing scientists. The game features a multiplayer mode with a variety of options, and three difficulty levels.
+assets.boxFront: media/GoldenEye 007/boxFront.png
+assets.boxBack: media/GoldenEye 007/boxBack.png
+assets.logo: media/GoldenEye 007/logo.png
+assets.screenshot: media/GoldenEye 007/screenshot.png
+assets.titlescreen: media/GoldenEye 007/titlescreen.png
+assets.background: media/GoldenEye 007/background.jpg
+assets.disc: media/GoldenEye 007/disc.png
+assets.video: media/GoldenEye 007/video.mp4
+tags:
+  shooter
