@@ -49,6 +49,5 @@ ssh "$host" "set -e; m='$meta/media/GoldenEye 007'; sudo install -d -o game2pi -
                 sudo install -o game2pi -g game2pi -m 644 \"\$f\" \"\$m/\${pair#*:}.\${f##*.}\"
             fi
         done
-    done
-    sudo ls \"\$m\""
+    done"
 echo "Pegasus: restart it to pick up changes"
