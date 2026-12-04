@@ -33,26 +33,14 @@ rsync -s -lt --chmod=ug+rw,o+r build/stage/LICENSE build/stage/NOTICE build/stag
 rsync -s -lt --chmod=ug+rw,o+r "$title/launch.sh" "$host:$dest/GoldenEye 007.game"
 ssh "$host" "cd '$dest' && sha256sum ge007.aarch64 | cut -c1-8 && tail -1 SOURCE.txt"
 
-# Pegasus (the game2pi account's Flatpak): the entry, the manual's entry, and
-# the art. The art comes from ES-DE's scrape on the Pi, through build/pegasus
-# on the Mac, renamed to Pegasus's asset names; build/pegasus keeps it once
-# ES-DE is gone. Pegasus's folder is written over ssh as game2pi.
+# Pegasus (the game2pi account's Flatpak, written over ssh as game2pi): the
+# entry and the manual's entry. Its art was copied from ES-DE once, when the
+# title moved to game2pi; art of our own in $title/art/ (named as Pegasus
+# names it: boxFront.png, logo.png, ...) replaces it.
 meta=.var/app/org.pegasus_frontend.Pegasus/config/pegasus-frontend/metafiles
-esde="/home/${ADMIN_USER:-$USER}/ES-DE/downloaded_media/n64"
-stem="GoldenEye 007"
-art="build/pegasus/media/GoldenEye 007"
-mkdir -p "$art" build/pegasus/es-de
-if ssh "$host" test -d "'$esde'"; then
-    rsync -s -rt --prune-empty-dirs --include='*/' --include="$stem.*" --exclude='*' \
-        "$host:$esde/" build/pegasus/es-de/
-fi
-for pair in covers:boxFront backcovers:boxBack marquees:logo screenshots:screenshot \
-            titlescreens:titlescreen fanart:background physicalmedia:disc videos:video manuals:manual; do
-    for f in "build/pegasus/es-de/${pair%%:*}/$stem".*; do
-        if [ -f "$f" ]; then cp -p "$f" "$art/${pair#*:}.${f##*.}"; fi
-    done
-done
-rsync -s -rt --chmod=Du=rwx,go=rx,Fu=rw,go=r "$art" "game2pi@$host:$meta/media/"
 rsync -s -t --chmod=u=rw,go=r "$title/pegasus.txt" "game2pi@$host:$meta/GoldenEye 007.metadata.pegasus.txt"
 rsync -s -t --chmod=u=rw,go=r "$title/pegasus-manual.txt" "game2pi@$host:$meta/GoldenEye 007 manual.metadata.pegasus.txt"
+if [ -d "$title/art" ]; then
+    rsync -s -rt --chmod=Du=rwx,go=rx,Fu=rw,go=r "$title/art/" "game2pi@$host:$meta/media/GoldenEye 007/"
+fi
 echo "Pegasus: restart it to pick up changes"

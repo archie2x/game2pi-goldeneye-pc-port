@@ -36,10 +36,10 @@ reads the US ROM at run time. Nothing is emulated.
   it copies the ROM from /srv/ROMs/orig/n64 into original/. The previous
   executable is kept as ge007.aarch64.previous. Saves are untouched.
 - `make install` also installs the Pegasus entry (titles/goldeneye-007/pegasus.txt
-  and pegasus-manual.txt) and the art. The art is pulled from the ES-DE scrape
-  (ADMIN_USER's ~/ES-DE/downloaded_media/n64) into build/pegasus, renamed to
-  Pegasus's names, and copied over ssh as the game2pi user into its Pegasus
-  metafiles (media/GoldenEye 007/). Restart Pegasus to see changes.
+  and pegasus-manual.txt) over ssh as the game2pi user. Pegasus's art was
+  copied once from the ES-DE scrape; art of our own in titles/goldeneye-007/art/
+  (Pegasus names: boxFront.png, logo.png, ...) replaces it. Restart Pegasus to
+  see changes.
 - No sudo in scripts.
 - The launcher runs the game from $SAVES: the port keeps ge007.ini, ge007.eep
   and ge007.shaders in ./data, which links to the ROM and converted data.
