@@ -25,3 +25,4 @@ assets.disc: media/GoldenEye 007/disc.png
 assets.video: media/GoldenEye 007/video.mp4
 tags:
   shooter
+  multiplayer
